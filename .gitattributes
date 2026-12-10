@@ -1,0 +1,16 @@
+# Normalize text files; the launchers need specific line endings.
+* text=auto
+
+# Mac launcher and shell scripts: Unix line endings (update.command is also
+# committed as executable).
+*.command text eol=lf
+*.sh text eol=lf
+
+# Windows launcher: Windows line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary data, in case any is ever added deliberately.
+*.duckdb binary
+*.parquet binary
+*.png binary

@@ -1,0 +1,67 @@
+# Settings for mlbmodel. Every value here can change without code changes.
+# No literal years: seasons are worked out from today's date.
+# Thresholds for later milestones are added (with proposed defaults) when
+# each milestone arrives; see SPEC.md "Defaults".
+
+seasons:
+  # Completed regular seasons to keep, counted back from today's date,
+  # plus the current season when one is under way.
+  completed_seasons: 6
+
+sync:
+  lookback_days: 3
+
+model:
+  random_seed: 42
+  # The plate-appearance outcome classes, in model order (8 classes).
+  outcome_classes:
+    - strikeout
+    - walk
+    - hit_by_pitch
+    - out_in_play
+    - single
+    - double
+    - triple
+    - home_run
+
+retrain:
+  # Days since the last successful run before each job is due again.
+  refit_every_days: 1
+  retune_every_days: 7
+  talent_refit_every_days: 30
+  gate_window_days: 14
+
+features:
+  recent_form_windows_days: [7, 15, 30]
+
+simulation:
+  n_simulations: 10000
+
+report:
+  required_edge: 0.05
+
+data_quality:
+  # Stop the run if unknown Statcast event codes exceed this share of a
+  # day's plate appearances.
+  max_unknown_event_fraction: 0.005
+
+weather:
+  indoor_temperature_c: 22.0
+  indoor_relative_humidity: 0.50
+  # Default rule for today's retractable-roof games when the Stats API has
+  # not posted roof status: closed if rain is forecast or below this temp.
+  roof_closed_below_f: 55.0
+  roof_closed_if_rain_forecast: true
+
+odds:
+  # Name of the environment variable holding the odds API key.
+  # The key itself is never stored in the repo.
+  api_key_env: ODDS_API_KEY
+
+paths:
+  data_dir: data
+  database: data/mlb.duckdb
+  reports_dir: reports
+  models_dir: models
+# Logs always go to logs/ in the repo root, where the launchers look for
+# logs/last_run.json.

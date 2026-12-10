@@ -1,0 +1,33 @@
+# Data: rebuilt by the backfill, never committed
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Daily reports: not committed (one example report is added for the README later)
+reports/
+
+# Model binaries; the registry JSON files in models/ are committed
+models/**/*.txt
+models/**/*.joblib
+models/**/*.pkl
+models/artifacts/
+
+# Logs and run state
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and local settings
+.env
+.env.*
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/

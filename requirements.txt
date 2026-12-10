@@ -1,0 +1,18 @@
+# Python 3.12. Direct dependencies, pinned exactly (see PROGRESS.md for how
+# these were chosen). Never vendor libraries; upgrade deliberately, then run
+# `python -m pytest`.
+arviz==1.3.0
+duckdb==2.0.1
+lightgbm==4.7.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+pybaseball==2.2.7
+pymc==6.4.0
+pytest==9.2.0
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+shap==0.54.1

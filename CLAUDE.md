@@ -32,3 +32,6 @@ do not import or copy its code.
 - Keep PROGRESS.md current: at the end of every milestone, record what was
   built, decisions made (and why), anything that differs from SPEC.md,
   known issues, and the next step. Read it at the start of each milestone.
+- Commits and pull requests must never include Co-Authored-By lines,
+  'Generated with Claude Code', or any other AI attribution. The author is
+  Dominick DeVarti only.

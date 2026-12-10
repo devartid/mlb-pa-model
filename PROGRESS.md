@@ -7,7 +7,7 @@ SPEC.md is the source of truth; design decisions are made there too.
 
 | # | Milestone | Status |
 | --- | --- | --- |
-| 1 | Repo and environment | Built locally; done when the tests workflow passes on GitHub |
+| 1 | Repo and environment | Done (2026-12-10): tests workflow green on GitHub |
 | 2 | Ingestion | Next |
 | 3–14 | | Not started |
 
@@ -69,6 +69,11 @@ SPEC.md is the source of truth; design decisions are made there too.
   before the first push to remove their Co-Authored-By trailers.
 
 ### Checks run
+- GitHub Actions `tests` run 48663511194 on commit b106886: `pip check`
+  clean, 73 passed (ubuntu, Python 3.12).
+- Fresh local clone: `update.command` built `.venv` from the pins and
+  showed the expected milestone-11 message; 73 passed; a failed install
+  removes `.venv`.
 - One-day pybaseball check (2026-05-12, a past regular-season date):
   `pybaseball.statcast()` 2.2.7 works with pandas 3.1.2 on Python 3.12.
   It returned 15 games, 4,485 pitches, 1,128 plate appearances and 119 columns,
@@ -92,8 +97,13 @@ SPEC.md is the source of truth; design decisions are made there too.
   `doctor` (milestone 11) and the README must say `brew install libomp`.
 - pybaseball 2.2.7 is old and depends on Baseball Savant's page formats. It
   works today; schema checks in milestone 2 are the safety net.
-- v1's GitHub repo still has an active scheduled workflow (decision pending:
-  archive the repo or disable the workflow).
+- The "press any key" prompt in `update.command` only appears in a real
+  Terminal window; Dominick is checking it with a Finder double-click.
+
+### Housekeeping
+- v1 repo devartid/mlb-prop-predictor archived on GitHub (read-only; its
+  scheduled workflow no longer runs). Local v1 git history backed up to
+  `../v1-local-git-backup` with the old token removed from its config.
 
 ### Next step
 Milestone 2: ingestion. First verify the live Stats API responses (schedule
